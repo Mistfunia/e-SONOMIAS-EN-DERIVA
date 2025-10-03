@@ -29,7 +29,7 @@ function setup() {
   infoDiv.style('padding', '6px');
   infoDiv.style('max-width', '600px');
   infoDiv.style('font-family', 'VT323, monospace'); // para DOM
-  infoDiv.style('font-size', '14px');
+  infoDiv.style('font-size', '20px');
 
   // Cámara trasera (móvil)
   let constraints = {
@@ -53,7 +53,7 @@ function setup() {
 
   // Botones
   snapButton = createButton('Tomar foto');
-  snapButton.position(10, height + 40);
+  snapButton.position(10, height + 50);
   snapButton.mousePressed(takeSnapshot);
   styleButton(snapButton);
 
@@ -100,14 +100,14 @@ MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
   uploadButton.mousePressed(uploadSnapshotToGoogle);
   uploadButton.hide();
   let uploadBtnWidth = 372; // ancho aproximado
-  uploadButton.position((windowWidth - uploadBtnWidth)/2, height + 90);
+  uploadButton.position((windowWidth - uploadBtnWidth)/2, height + 120);
   uploadButton.style('white-space', 'pre');  
   uploadButton.style('font-family', 'VT323, monospace');
   uploadButton.style('line-height', '1.1');
   uploadButton.style('background', '#06036f');
   uploadButton.style('color', '#ff00d6');
   uploadButton.style('padding', '10px');
-  uploadButton.style('font-size', '4px'); 
+  uploadButton.style('font-size', '6px'); 
   uploadButton.style('border', 'none');        
   uploadButton.style('outline', 'none');        
   uploadButton.style('box-shadow', 'none');   
@@ -116,20 +116,20 @@ MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
   downloadButton.mousePressed(downloadSnapshot);
   downloadButton.hide();
   let downloadBtnWidth = 372; // ancho aproximado
-  downloadButton.position((windowWidth - downloadBtnWidth)/2, height + 200);
+  downloadButton.position((windowWidth - downloadBtnWidth)/2, height + 280);
   downloadButton.style('white-space', 'pre');  
   downloadButton.style('font-family', 'VT323, monospace');
   downloadButton.style('line-height', '1.1');
   downloadButton.style('background', '#06036f');
   downloadButton.style('color', '#ff00d6');
   downloadButton.style('padding', '10px');
-  downloadButton.style('font-size', '4px'); 
+  downloadButton.style('font-size', '6px'); 
   downloadButton.style('border', 'none');        
   downloadButton.style('outline', 'none');        
   downloadButton.style('box-shadow', 'none');  
 
   retakeButton = createButton('Continuar clasificando'); 
-  retakeButton.position(175, height + 310); 
+  retakeButton.position(460, height + 430); 
   retakeButton.mousePressed(retakeSnapshot); 
   retakeButton.hide(); 
   styleButton(retakeButton);
@@ -143,7 +143,7 @@ function styleButton(btn, color) {
   btn.style('background', '#06036f');
   btn.style('color',  '#ff00d6');
   btn.style('border', 'none');
-  btn.style('font-size', '20px');
+  btn.style('font-size', '28px');
   btn.style('font-family', 'VT323, monospace');
 
 }
@@ -211,7 +211,7 @@ function draw() {
 
   if (capturedImg) image(capturedImg, 0, 0, width, height);
   else if (videoLoaded) image(video, 0, 0, width, height);
-  else { fill(255); textSize(16); textFont('VT323'); text('Esperando cámara...', 10, 30); return; }
+  else { fill(255); textSize(22); textFont('VT323'); text('Esperando cámara...', 10, 30); return; }
 
   if (results.length > 0) {
   const margen = 10;
